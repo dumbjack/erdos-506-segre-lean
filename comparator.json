@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos506.erdos_506.variants.segre_n_eq_eight"
+  ],
+  "enable_nanoda": false
+}

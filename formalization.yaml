@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: Erdős Problem 506 — Segre's n = 8 Counterexample to the C(n-1, 2) Circle Lower Bound
+  description: Lean 4 formalization by Gemini Neon of Erdos506.erdos_506.variants.segre_n_eq_eight
+    from google-deepmind/formal-conjectures, proving that there exists a configuration of 8 points
+    in the Euclidean plane, neither all collinear nor all cospherical, determining strictly fewer
+    than C(7, 2) = 21 circles (specifically at most 19 circles via 7 rational points on the unit
+    circle containing 3 antipodal pairs together with the origin).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.MG
+  - math.CO
+  msc2020:
+  - 51M04
+  - 52C10
+sources:
+- title: On the number of circles determined by n points
+  authors:
+  - P. D. T. A. Elliott
+  location: Acta Math. Acad. Sci. Hungar. 18 (1967), 181–188 ([El67])
+  type: paper
+  relationship: formalizes
+  note: Discusses the minimum number of circles determined by n points in the Euclidean plane not
+    all on a line or circle; Segre's observation shows the naive bound C(n-1, 2) fails already at
+    n = 8 (corrected by Purdy–Smith and Bálintová–Bálint 1994).
+- title: On the number of circles determined by n points in the Euclidean plane
+  authors:
+  - A. Bálintová
+  - V. Bálint
+  location: Acta Math. Hungar. 63 (1994), 283–289 ([BaBa94])
+  type: paper
+  relationship: background
+  note: Reports the corrected formula C(n-1, 2) + 1 - floor((n-1)/2) and small-n behavior.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/506.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/506.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement: Erdos506.erdos_506.variants.segre_n_eq_eight.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/506.lean
+  relationship: adapts
+  note: Adapted Erdos506.numCircles and Erdos506.erdos_506.variants.segre_n_eq_eight.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos506.erdos_506.variants.segre_n_eq_eight from
+    google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos506
+  statements:
+  - name: erdos_506.variants.segre_n_eq_eight
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/506.lean.
